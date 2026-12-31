@@ -9,10 +9,11 @@
       color-scheme: light;
       --ink: #1d2733;
       --muted: #657484;
-      --sky: #eaf6ff;
-      --panel: rgba(255, 255, 255, 0.78);
-      --line: #bfd4e3;
+      --sky: #edf8ff;
+      --panel: rgba(255, 255, 255, 0.82);
+      --line: rgba(98, 136, 159, .22);
       --accent: #e67e46;
+      --deep: #263746;
     }
 
     * { box-sizing: border-box; }
@@ -27,18 +28,19 @@
       color: var(--ink);
       font-family: "Trebuchet MS", "Segoe UI", sans-serif;
       background:
-        radial-gradient(circle at 16% 20%, rgba(255,255,255,.95) 0 2px, transparent 3px),
+        radial-gradient(circle at 12% 12%, rgba(255,255,255,.95) 0 2px, transparent 3px),
+        radial-gradient(circle at 86% 74%, rgba(230,126,70,.12), transparent 24%),
         linear-gradient(145deg, #dff1ff 0%, #f9fcf5 54%, #ffe7c9 100%);
     }
 
     .game-shell {
       width: min(100%, 1100px);
       padding: clamp(16px, 3vw, 30px);
-      border: 1px solid rgba(255,255,255,.9);
-      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.92);
+      border-radius: 24px;
       background: var(--panel);
-      box-shadow: 0 22px 55px rgba(43, 71, 94, .16);
-      backdrop-filter: blur(10px);
+      box-shadow: 0 28px 70px rgba(43, 71, 94, .17), 0 3px 12px rgba(43,71,94,.06);
+      backdrop-filter: blur(14px);
     }
 
     .topbar {
@@ -61,6 +63,40 @@
       font-size: .92rem;
     }
 
+    .power-status {
+      min-height: 21px;
+      margin: 6px 0 0;
+      color: #377d72;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .icon-button {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--deep);
+      background: rgba(255,255,255,.78);
+      box-shadow: 0 5px 14px rgba(43,71,94,.08);
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease;
+    }
+
+    .icon-button:hover { background: #fff; transform: translateY(-1px); }
+    .icon-button:active { transform: translateY(1px); }
+    .icon-button:focus-visible { outline: 3px solid rgba(61,156,194,.28); outline-offset: 2px; }
+
     .scores {
       display: flex;
       gap: 10px;
@@ -71,9 +107,10 @@
       min-width: 105px;
       padding: 9px 12px;
       border: 1px solid var(--line);
-      border-radius: 10px;
-      background: rgba(255,255,255,.7);
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(255,255,255,.92), rgba(242,248,250,.62));
       text-align: right;
+      box-shadow: 0 5px 16px rgba(43,71,94,.055);
     }
 
     .score-box span {
@@ -95,6 +132,110 @@
       box-shadow: inset 0 -7px 0 rgba(255,255,255,.45);
     }
 
+    .scene-badge,
+    .combo-badge {
+      position: absolute;
+      z-index: 2;
+      pointer-events: none;
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 999px;
+      color: #263746;
+      background: rgba(255,255,255,.74);
+      box-shadow: 0 5px 16px rgba(43,71,94,.08);
+      backdrop-filter: blur(5px);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .scene-badge { top: 12px; right: 12px; padding: 7px 10px; }
+    .combo-badge {
+      left: 12px;
+      bottom: 12px;
+      display: none;
+      padding: 8px 12px;
+      color: #9a5b22;
+      font-size: .82rem;
+    }
+
+    .combo-badge.active {
+      display: block;
+      animation: combo-pop .18s ease-out;
+    }
+
+    .feature-hud {
+      position: absolute;
+      z-index: 3;
+      left: 12px;
+      top: 12px;
+      display: grid;
+      gap: 7px;
+      width: 190px;
+      pointer-events: none;
+    }
+
+    .hud-card {
+      padding: 7px 9px;
+      border: 1px solid rgba(255,255,255,.76);
+      border-radius: 10px;
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 5px 16px rgba(43,71,94,.07);
+      backdrop-filter: blur(5px);
+      color: #263746;
+      font-size: .72rem;
+    }
+
+    .hud-card strong { display: block; margin-bottom: 4px; }
+
+    .meter {
+      height: 5px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(38,55,70,.12);
+    }
+
+    .meter > span {
+      display: block;
+      height: 100%;
+      width: 100%;
+      border-radius: inherit;
+      background: #5aa67a;
+      transition: width .12s linear;
+    }
+
+    .mission-progress { color: #7a5b2a; font-weight: 700; }
+
+    .inventory {
+      position: absolute;
+      z-index: 3;
+      right: 12px;
+      bottom: 12px;
+      display: flex;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .inventory-slot {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-content: center;
+      border: 1px solid rgba(255,255,255,.82);
+      border-radius: 10px;
+      background: rgba(255,255,255,.76);
+      box-shadow: 0 5px 14px rgba(43,71,94,.08);
+      color: #263746;
+      font-size: .68rem;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    @keyframes combo-pop {
+      from { transform: scale(.86); }
+      to { transform: scale(1); }
+    }
+
     canvas {
       display: block;
       width: 100%;
@@ -111,7 +252,10 @@
       padding: 20px;
       color: var(--ink);
       text-align: center;
-      background: rgba(234, 246, 255, .72);
+      background: rgba(234, 246, 255, .78);
+      backdrop-filter: blur(3px);
+      cursor: pointer;
+      transition: opacity .18s ease;
     }
 
     .message[hidden] { display: none; }
@@ -153,25 +297,44 @@
       <div>
         <h1>Dino Runner</h1>
         <p class="subtitle">穿越沙丘，盡可能跑得更遠。</p>
+        <p class="power-status" id="power-status" aria-live="polite"></p>
       </div>
-      <div class="scores" aria-label="分數">
-        <div class="score-box"><span>Score</span><strong id="score">00000</strong></div>
-        <div class="score-box"><span>High Score</span><strong id="high-score">00000</strong></div>
-        <div class="score-box"><span>Coins</span><strong id="coins">000</strong></div>
+      <div class="top-actions">
+        <div class="scores" aria-label="分數">
+          <div class="score-box"><span>Score</span><strong id="score">00000</strong></div>
+          <div class="score-box"><span>High Score</span><strong id="high-score">00000</strong></div>
+          <div class="score-box"><span>Coins</span><strong id="coins">000</strong></div>
+        </div>
+        <button class="icon-button" id="pause-button" type="button" aria-label="暫停遊戲" title="暫停遊戲">Ⅱ</button>
+        <button class="icon-button" id="sound-button" type="button" aria-label="關閉音效" title="音效">♪</button>
       </div>
     </header>
 
     <section class="canvas-wrap" aria-label="Dino Runner 遊戲畫布">
       <canvas id="game" width="960" height="420"></canvas>
-      <div class="message" id="message" hidden>
-        <strong>Game Over</strong>
-        <span>按 <kbd>R</kbd> 鍵重來</span>
+      <div class="scene-badge" id="scene-badge">沙丘原野</div>
+      <div class="combo-badge" id="combo-badge">COMBO ×1.0</div>
+      <div class="feature-hud">
+        <div class="hud-card">
+          <strong>衝刺能量 <span id="sprint-value">100</span></strong>
+          <div class="meter"><span id="sprint-meter"></span></div>
+        </div>
+        <div class="hud-card mission-progress" id="mission-text">任務：躲過 3 個障礙　0/3</div>
+      </div>
+      <div class="inventory" aria-label="道具欄">
+        <div class="inventory-slot" id="slot-1">1<br>空</div>
+        <div class="inventory-slot" id="slot-2">2<br>空</div>
+        <div class="inventory-slot" id="slot-3">3<br>空</div>
+      </div>
+      <div class="message" id="message">
+        <strong id="message-title">Ready?</strong>
+        <span id="message-detail">點擊畫面或按 <kbd>Space</kbd> 開始</span>
       </div>
     </section>
 
     <footer class="controls">
       <span>跳躍：<kbd>Space</kbd> / <kbd>ArrowUp</kbd>　蹲下：<kbd>ArrowDown</kbd></span>
-      <span>重新開始：<kbd>R</kbd></span>
+      <span>衝刺：<kbd>Shift</kbd>　道具欄：<kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>　Boss：每 30 秒出現　天氣：隨機變化</span>
     </footer>
   </main>
 
@@ -184,6 +347,21 @@
     const highScoreElement = document.getElementById("high-score");
     const coinsElement = document.getElementById("coins");
     const messageElement = document.getElementById("message");
+    const messageTitle = document.getElementById("message-title");
+    const messageDetail = document.getElementById("message-detail");
+    const pauseButton = document.getElementById("pause-button");
+    const soundButton = document.getElementById("sound-button");
+    const powerStatus = document.getElementById("power-status");
+    const sceneBadge = document.getElementById("scene-badge");
+    const comboBadge = document.getElementById("combo-badge");
+    const sprintValue = document.getElementById("sprint-value");
+    const sprintMeter = document.getElementById("sprint-meter");
+    const missionText = document.getElementById("mission-text");
+    const inventorySlots = [
+      document.getElementById("slot-1"),
+      document.getElementById("slot-2"),
+      document.getElementById("slot-3")
+    ];
     const dodgeFrames = [];
     const dodgeImage = new Image();
     const jumpSound = new Audio("./925b6582770ecab1039c4bc819b3e546.mp3");
@@ -208,7 +386,21 @@
       score: 0,
       coins: 0,
       highScore: Number(localStorage.getItem("dino-high-score") || 0),
-      running: true,
+      running: false,
+      paused: false,
+      started: false,
+      soundEnabled: true,
+      combo: 0,
+      comboTimer: 0,
+      comboMultiplier: 1,
+      sceneIndex: 0,
+      weather: "clear",
+      weatherIn: 12,
+      bossReady: false,
+      missionType: "dodge",
+      missionProgress: 0,
+      missionGoal: 3,
+      missionRewarded: false,
       lastTime: 0
     };
 
@@ -221,12 +413,19 @@
       grounded: true,
       crouching: false,
       animationFrame: 0,
-      animationElapsed: 0
+      animationElapsed: 0,
+      shieldTime: 0,
+      magnetTime: 0,
+      boostTime: 0,
+      sprintEnergy: 100,
+      sprinting: false,
+      invulnerableTime: 0
     };
 
     const obstacles = [];
     const coins = [];
     const powerUps = [];
+    const inventory = [null, null, null];
     const clouds = [
       { x: 180, y: 82, width: 82 },
       { x: 605, y: 126, width: 60 },
@@ -294,16 +493,120 @@
       return String(Math.floor(value)).padStart(5, "0");
     }
 
+    function addCombo() {
+      world.combo = Math.min(world.combo + 1, 20);
+      world.comboTimer = 2.5;
+      world.comboMultiplier = 1 + Math.min(world.combo, 20) * .1;
+      comboBadge.textContent = `COMBO ${world.combo}　×${world.comboMultiplier.toFixed(1)}`;
+      comboBadge.classList.add("active");
+    }
+
+    function getScene() {
+      const scenes = [
+        { name: "沙丘原野", sky: "#edf8ff", ground: "#f5d8a8", sun: "#f2b83f" },
+        { name: "黎明山谷", sky: "#ffe7ba", ground: "#dfb982", sun: "#ff9f68" },
+        { name: "黃昏晚霞", sky: "#d8b6d8", ground: "#c99a73", sun: "#ef7859" },
+        { name: "星空沙丘", sky: "#263650", ground: "#8f7e73", sun: "#d9e6ff" }
+      ];
+      const index = Math.min(scenes.length - 1, Math.max(0, Number(world.sceneIndex) || 0));
+      return scenes[index];
+    }
+
+    function updateInventory() {
+      const names = { shield: "護盾", magnet: "磁鐵", boost: "2x" };
+      inventorySlots.forEach((slot, index) => {
+        const kind = inventory[index];
+        slot.innerHTML = `${index + 1}<br>${kind ? names[kind] : "空"}`;
+      });
+    }
+
+    function useInventory(index) {
+      if (!world.running || world.paused) return;
+      const kind = inventory[index];
+      if (!kind) return;
+      inventory[index] = null;
+      if (kind === "shield") player.shieldTime = 10;
+      if (kind === "magnet") player.magnetTime = 8;
+      if (kind === "boost") player.boostTime = 8;
+      updateInventory();
+    }
+
+    function updateMission(type) {
+      if (world.missionRewarded) return;
+      if (world.missionType !== type) return;
+      world.missionProgress = Math.min(world.missionGoal, world.missionProgress + 1);
+      if (world.missionProgress >= world.missionGoal) {
+        world.missionRewarded = true;
+        world.score += 250;
+        player.invulnerableTime = 3;
+        missionText.textContent = "任務完成：獲得 250 分＋短暫無敵";
+        if (world.missionType === "dodge") {
+          world.missionType = "coin";
+          world.missionProgress = 0;
+          world.missionGoal = 5;
+          world.missionRewarded = false;
+        } else {
+          world.missionType = "dodge";
+          world.missionProgress = 0;
+          world.missionGoal = 3;
+          world.missionRewarded = false;
+        }
+      }
+    }
+
+    function advanceMission() {
+      if (world.missionRewarded) return;
+      if (world.missionType === "dodge") {
+        missionText.textContent = `任務：躲過 3 個障礙　${world.missionProgress}/3`;
+      } else if (world.missionType === "coin") {
+        missionText.textContent = `任務：收集 5 枚金幣　${world.missionProgress}/5`;
+      }
+    }
+
     function jump() {
-      if (!world.running) return;
+      if (!world.started) {
+        startGame();
+        return;
+      }
+      if (!world.running || world.paused) return;
       if (player.grounded) {
         player.crouching = false;
         player.velocityY = -830;
         player.grounded = false;
-        jumpSound.currentTime = 0;
-        jumpSound.play().catch(error => {
-          console.error("無法播放跳躍音效：", error);
-        });
+        if (world.soundEnabled) {
+          jumpSound.currentTime = 0;
+          jumpSound.play().catch(error => {
+            console.error("無法播放跳躍音效：", error);
+          });
+        }
+      }
+    }
+
+    function startGame() {
+      world.started = true;
+      world.running = true;
+      world.paused = false;
+      world.lastTime = performance.now();
+      messageElement.hidden = true;
+      pauseButton.textContent = "Ⅱ";
+      pauseButton.setAttribute("aria-label", "暫停遊戲");
+      requestAnimationFrame(gameLoop);
+    }
+
+    function togglePause() {
+      if (!world.started || !world.running) return;
+      world.paused = !world.paused;
+      if (world.paused) {
+        messageTitle.textContent = "Paused";
+        messageDetail.innerHTML = "點擊畫面或按 <kbd>P</kbd> 繼續";
+        messageElement.hidden = false;
+        pauseButton.textContent = "▶";
+        pauseButton.setAttribute("aria-label", "繼續遊戲");
+      } else {
+        world.lastTime = performance.now();
+        messageElement.hidden = true;
+        pauseButton.textContent = "Ⅱ";
+        pauseButton.setAttribute("aria-label", "暫停遊戲");
       }
     }
 
@@ -331,14 +634,50 @@
       world.elapsed = 0;
       world.score = 0;
       world.coins = 0;
+      world.combo = 0;
+      world.comboTimer = 0;
+      world.comboMultiplier = 1;
+      world.sceneIndex = 0;
+      world.weather = "clear";
+      world.weatherIn = 12;
+      world.bossReady = false;
+      world.missionType = "dodge";
+      world.missionProgress = 0;
+      world.missionGoal = 3;
+      world.missionRewarded = false;
+      player.sprintEnergy = 100;
+      player.sprinting = false;
+      player.invulnerableTime = 0;
+      inventory.fill(null);
+      updateInventory();
+      comboBadge.classList.remove("active");
+      player.shieldTime = 0;
+      player.magnetTime = 0;
+      player.boostTime = 0;
       coinsElement.textContent = "000";
+      world.started = true;
+      world.paused = false;
       world.running = true;
       world.lastTime = performance.now();
       messageElement.hidden = true;
+      pauseButton.textContent = "Ⅱ";
       if (!wasRunning) requestAnimationFrame(gameLoop);
     }
 
     function spawnObstacle() {
+      if (world.bossReady) {
+        world.bossReady = false;
+        obstacles.push({
+          x: world.width + 20,
+          y: world.groundY - 110,
+          width: 92,
+          height: 110,
+          kind: "boss",
+          dodged: false
+        });
+        world.nextObstacleIn = 2.4 + Math.random();
+        return;
+      }
       const bird = Math.random() > .78;
       const tall = Math.random() > .45;
       const height = bird ? 28 : (tall ? 68 : 48);
@@ -348,7 +687,8 @@
         y: bird ? world.groundY - 92 : world.groundY - height,
         width,
         height,
-        kind: bird ? "bird" : (tall ? "cactus" : "rock")
+        kind: bird ? "bird" : (tall ? "cactus" : "rock"),
+        dodged: false
       });
       world.nextObstacleIn = 0.8 + Math.random() * 1.25;
     }
@@ -363,7 +703,9 @@
     }
 
     function spawnPowerUp() {
-      powerUps.push({ x: world.width + 20, y: world.groundY - 112, size: 24, kind: "shield" });
+      const kinds = ["shield", "magnet", "boost"];
+      const kind = kinds[Math.floor(Math.random() * kinds.length)];
+      powerUps.push({ x: world.width + 20, y: world.groundY - 112, size: 28, kind });
       world.nextPowerUpIn = 9 + Math.random() * 7;
     }
 
@@ -376,7 +718,35 @@
     }
 
     function update(delta) {
-      world.elapsed += delta;
+      world.elapsed = Math.max(0, world.elapsed + delta);
+      player.invulnerableTime = Math.max(0, player.invulnerableTime - delta);
+      world.weatherIn -= delta;
+      if (world.weatherIn <= 0) {
+        const weatherTypes = ["clear", "wind", "rain"];
+        world.weather = weatherTypes[Math.floor(Math.random() * weatherTypes.length)];
+        world.weatherIn = 10 + Math.random() * 5;
+        if (world.elapsed > 20 && Math.random() > .72) world.bossReady = true;
+      }
+      if (world.elapsed > 30 && Math.floor(world.elapsed) % 30 === 0) world.bossReady = true;
+
+      world.comboTimer = Math.max(0, world.comboTimer - delta);
+      if (world.comboTimer === 0 && world.combo !== 0) {
+        world.combo = 0;
+        world.comboMultiplier = 1;
+        comboBadge.classList.remove("active");
+      }
+      world.sceneIndex = Math.floor(world.elapsed / 15) % 4;
+      if (!Number.isFinite(world.sceneIndex)) world.sceneIndex = 0;
+      sceneBadge.textContent = getScene().name;
+      player.shieldTime = Math.max(0, player.shieldTime - delta);
+      player.magnetTime = Math.max(0, player.magnetTime - delta);
+      player.boostTime = Math.max(0, player.boostTime - delta);
+      const activeEffects = [];
+      if (player.shieldTime > 0) activeEffects.push(`護盾 ${player.shieldTime.toFixed(1)}s`);
+      if (player.magnetTime > 0) activeEffects.push(`磁鐵 ${player.magnetTime.toFixed(1)}s`);
+      if (player.boostTime > 0) activeEffects.push(`雙倍分數 ${player.boostTime.toFixed(1)}s`);
+      powerStatus.textContent = activeEffects.length ? activeEffects.join("　｜　") : "";
+
       if (dodgeFrames.length) {
         player.animationElapsed += delta * 1000;
         while (player.animationElapsed >= dodgeFrames[player.animationFrame].duration) {
@@ -384,8 +754,18 @@
           player.animationFrame = (player.animationFrame + 1) % dodgeFrames.length;
         }
       }
-      world.score = world.elapsed * 10;
-      world.speed = Math.min(620, 360 + world.elapsed * 6);
+      if (player.sprinting) {
+        player.sprintEnergy = Math.max(0, player.sprintEnergy - 28 * delta);
+        if (player.sprintEnergy === 0) player.sprinting = false;
+      } else {
+        player.sprintEnergy = Math.min(100, player.sprintEnergy + 11 * delta);
+      }
+      sprintValue.textContent = String(Math.ceil(player.sprintEnergy));
+      sprintMeter.style.width = `${player.sprintEnergy}%`;
+      advanceMission();
+
+      world.score = world.elapsed * 10 * world.comboMultiplier * (player.boostTime > 0 ? 2 : 1) * (player.sprinting ? 1.5 : 1);
+      world.speed = Math.min(620, (360 + world.elapsed * 6) * (player.sprinting ? 1.28 : 1) * (world.weather === "wind" ? 1.08 : 1));
       scoreElement.textContent = formatScore(world.score);
 
       player.velocityY += world.gravity * delta;
@@ -406,16 +786,34 @@
       obstacles.forEach(obstacle => { obstacle.x -= world.speed * delta; });
       coins.forEach(coin => { coin.x -= world.speed * delta; });
       powerUps.forEach(powerUp => { powerUp.x -= world.speed * delta; });
+      for (const obstacle of obstacles) {
+        if (!obstacle.dodged && obstacle.x + obstacle.width < player.x) {
+          obstacle.dodged = true;
+          addCombo();
+          updateMission("dodge");
+        }
+      }
       while (obstacles.length && obstacles[0].x + obstacles[0].width < 0) obstacles.shift();
       while (coins.length && coins[0].x + coins[0].radius < 0) coins.shift();
       while (powerUps.length && powerUps[0].x + powerUps[0].size < 0) powerUps.shift();
 
       for (let index = coins.length - 1; index >= 0; index -= 1) {
         const coin = coins[index];
+        if (player.magnetTime > 0) {
+          const dx = player.x + player.width / 2 - coin.x;
+          const dy = player.y + player.height / 2 - coin.y;
+          const distance = Math.hypot(dx, dy);
+          if (distance < 180 && distance > 1) {
+            coin.x += dx / distance * 340 * delta;
+            coin.y += dy / distance * 340 * delta;
+          }
+        }
         if (overlaps(player, { x: coin.x - coin.radius, y: coin.y - coin.radius, width: coin.radius * 2, height: coin.radius * 2 })) {
           coins.splice(index, 1);
           world.coins += 1;
-          world.score += 25;
+          addCombo();
+          updateMission("coin");
+          world.score += 25 * world.comboMultiplier * (player.boostTime > 0 ? 2 : 1);
           coinsElement.textContent = String(world.coins).padStart(3, "0");
         }
       }
@@ -424,14 +822,23 @@
         const powerUp = powerUps[index];
         if (overlaps(player, powerUp)) {
           powerUps.splice(index, 1);
-          player.shielded = true;
+          const emptyIndex = inventory.findIndex(kind => kind === null);
+          if (emptyIndex !== -1) {
+            inventory[emptyIndex] = powerUp.kind;
+            updateInventory();
+          }
         }
       }
 
       for (const obstacle of obstacles) {
         if (overlaps(player, obstacle)) {
-          if (player.shielded) {
-            player.shielded = false;
+          if (player.invulnerableTime > 0) {
+            player.sprinting = false;
+            obstacle.x = -obstacle.width - 1;
+            addCombo();
+          } else
+          if (player.shieldTime > 0) {
+            player.shieldTime = 0;
             obstacle.x = -obstacle.width - 1;
           } else {
             endGame();
@@ -450,6 +857,8 @@
       world.highScore = Math.max(world.highScore, Math.floor(world.score));
       localStorage.setItem("dino-high-score", world.highScore);
       highScoreElement.textContent = formatScore(world.highScore);
+      messageTitle.textContent = "Game Over";
+      messageDetail.innerHTML = "按 <kbd>R</kbd> 鍵或點擊畫面重來";
       messageElement.hidden = false;
     }
 
@@ -469,7 +878,7 @@
         context.imageSmoothingEnabled = false;
         context.drawImage(frame, player.x - 8, player.y, spriteWidth, player.height);
         context.imageSmoothingEnabled = true;
-        if (player.shielded) {
+        if (player.shieldTime > 0) {
           context.strokeStyle = "#3d9cc2";
           context.lineWidth = 3;
           context.beginPath();
@@ -495,7 +904,7 @@
         context.imageSmoothingEnabled = false;
         context.drawImage(dodgeSpriteCanvas, player.x - 8, player.y, spriteWidth, player.height);
         context.imageSmoothingEnabled = true;
-        if (player.shielded) {
+        if (player.shieldTime > 0) {
           context.strokeStyle = "#3d9cc2";
           context.lineWidth = 3;
           context.beginPath();
@@ -522,7 +931,7 @@
       }
       context.fillStyle = "#f9fcf5";
       context.fillRect(player.x + 43, player.y + (player.crouching ? 13 : 10), 5, 5);
-      if (player.shielded) {
+      if (player.shieldTime > 0) {
         context.strokeStyle = "#3d9cc2";
         context.lineWidth = 3;
         context.beginPath();
@@ -532,6 +941,24 @@
     }
 
     function drawObstacle(obstacle) {
+      if (obstacle.kind === "boss") {
+        context.fillStyle = "#623d57";
+        context.beginPath();
+        context.moveTo(obstacle.x + 8, obstacle.y + obstacle.height);
+        context.lineTo(obstacle.x + 18, obstacle.y + 32);
+        context.lineTo(obstacle.x + 46, obstacle.y);
+        context.lineTo(obstacle.x + obstacle.width - 12, obstacle.y + 30);
+        context.lineTo(obstacle.x + obstacle.width, obstacle.y + obstacle.height);
+        context.closePath();
+        context.fill();
+        context.fillStyle = "#f4d9a0";
+        context.fillRect(obstacle.x + 58, obstacle.y + 38, 7, 7);
+        context.fillRect(obstacle.x + 76, obstacle.y + 38, 7, 7);
+        context.fillStyle = "#263746";
+        context.fillRect(obstacle.x + 62, obstacle.y + 42, 3, 3);
+        context.fillRect(obstacle.x + 80, obstacle.y + 42, 3, 3);
+        return;
+      }
       context.fillStyle = obstacle.kind === "rock" ? "#c06b48" : "#4d856c";
       if (obstacle.kind === "bird") {
         context.fillStyle = "#755c9b";
@@ -568,7 +995,8 @@
     }
 
     function drawPowerUp(powerUp) {
-      context.fillStyle = "#3d9cc2";
+      const colors = { shield: "#3d9cc2", magnet: "#e0a33a", boost: "#5aa67a" };
+      context.fillStyle = colors[powerUp.kind];
       context.beginPath();
       context.moveTo(powerUp.x + powerUp.size / 2, powerUp.y);
       context.lineTo(powerUp.x + powerUp.size, powerUp.y + 7);
@@ -579,17 +1007,67 @@
       context.closePath();
       context.fill();
       context.fillStyle = "#eaf6ff";
-      context.fillRect(powerUp.x + 10, powerUp.y + 6, 4, 12);
-      context.fillRect(powerUp.x + 6, powerUp.y + 10, 12, 4);
+      context.textAlign = "center";
+      context.textBaseline = "middle";
+      context.font = "700 16px Trebuchet MS";
+      const labels = { shield: "S", magnet: "M", boost: "2x" };
+      context.fillText(labels[powerUp.kind], powerUp.x + powerUp.size / 2, powerUp.y + powerUp.size / 2 + 1);
     }
 
     function draw() {
       context.clearRect(0, 0, world.width, world.height);
-      context.fillStyle = "#eaf6ff";
+      const scene = getScene();
+      context.fillStyle = scene.sky;
       context.fillRect(0, 0, world.width, world.height);
+
+      if (world.sceneIndex === 3) {
+        context.fillStyle = "rgba(217, 230, 255, .82)";
+        for (let index = 0; index < 28; index += 1) {
+          const x = (index * 83 + 31) % world.width;
+          const y = 20 + ((index * 47) % 150);
+          context.fillRect(x, y, index % 4 === 0 ? 3 : 2, index % 4 === 0 ? 3 : 2);
+        }
+        context.fillStyle = "#d9e6ff";
+        context.beginPath();
+        context.arc(820, 78, 28, 0, Math.PI * 2);
+        context.fill();
+        context.fillStyle = scene.sky;
+        context.beginPath();
+        context.arc(832, 68, 27, 0, Math.PI * 2);
+        context.fill();
+      } else {
+        context.fillStyle = scene.sun;
+        context.beginPath();
+        context.arc(world.sceneIndex === 0 ? 760 : 820, world.sceneIndex === 1 ? 102 : 88, world.sceneIndex === 2 ? 38 : 26, 0, Math.PI * 2);
+        context.fill();
+      }
+
       clouds.forEach(drawCloud);
 
-      context.fillStyle = "#f5d8a8";
+      if (world.weather === "rain") {
+        context.strokeStyle = "rgba(76, 121, 153, .38)";
+        context.lineWidth = 2;
+        for (let index = 0; index < 36; index += 1) {
+          const x = (index * 97 - world.elapsed * 170) % world.width;
+          const y = 35 + (index * 53) % 250;
+          context.beginPath();
+          context.moveTo(x, y);
+          context.lineTo(x - 9, y + 18);
+          context.stroke();
+        }
+      } else if (world.weather === "wind") {
+        context.strokeStyle = "rgba(255, 255, 255, .55)";
+        context.lineWidth = 3;
+        for (let index = 0; index < 5; index += 1) {
+          const y = 90 + index * 48;
+          context.beginPath();
+          context.moveTo((world.elapsed * 260 + index * 160) % world.width - 140, y);
+          context.quadraticCurveTo(240 + index * 70, y - 18, 390 + index * 70, y);
+          context.stroke();
+        }
+      }
+
+      context.fillStyle = scene.ground;
       context.fillRect(0, world.groundY, world.width, world.height - world.groundY);
       context.fillStyle = "#263746";
       context.fillRect(0, world.groundY, world.width, 4);
@@ -613,7 +1091,12 @@
         draw();
         return;
       }
-      const delta = Math.min((timestamp - world.lastTime) / 1000, .05);
+      if (world.paused) {
+        draw();
+        requestAnimationFrame(gameLoop);
+        return;
+      }
+      const delta = Math.max(0, Math.min((timestamp - world.lastTime) / 1000, .05));
       world.lastTime = timestamp;
       update(delta);
       draw();
@@ -629,14 +1112,39 @@
         event.preventDefault();
         setCrouching(true);
       }
+      if (event.code === "ShiftLeft" || event.code === "ShiftRight") {
+        event.preventDefault();
+        if (player.sprintEnergy > 5) player.sprinting = true;
+      }
+      if (event.code === "Digit1") useInventory(0);
+      if (event.code === "Digit2") useInventory(1);
+      if (event.code === "Digit3") useInventory(2);
       if (event.key.toLowerCase() === "r") resetGame();
+      if (event.key.toLowerCase() === "p" || event.code === "Escape") togglePause();
+      if (event.key.toLowerCase() === "m") toggleSound();
     });
 
     document.addEventListener("keyup", event => {
       if (event.code === "ArrowDown") setCrouching(false);
+      if (event.code === "ShiftLeft" || event.code === "ShiftRight") player.sprinting = false;
     });
 
+    function toggleSound() {
+      world.soundEnabled = !world.soundEnabled;
+      soundButton.textContent = world.soundEnabled ? "♪" : "×";
+      soundButton.setAttribute("aria-label", world.soundEnabled ? "關閉音效" : "開啟音效");
+      soundButton.title = world.soundEnabled ? "關閉音效" : "開啟音效";
+    }
+
+    messageElement.addEventListener("pointerdown", event => {
+      event.stopPropagation();
+      if (!world.started) startGame();
+      else if (world.paused) togglePause();
+      else if (!world.running) resetGame();
+    });
     canvas.addEventListener("pointerdown", jump);
+    pauseButton.addEventListener("click", togglePause);
+    soundButton.addEventListener("click", toggleSound);
     requestAnimationFrame(gameLoop);
   </script>
 </body>
